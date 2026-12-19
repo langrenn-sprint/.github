@@ -48,8 +48,16 @@ on:
         required: false
 
 jobs:
+  # Secret scan of the new commits, see secret-scan.yml. The build waits for it.
+  secret-scan:
+    name: Secret scan
+    permissions:
+      contents: read
+    uses: langrenn-sprint/.github/.github/workflows/secret-scan.yml@main
+
   build-test-publish:
     name: Build, test and publish
+    needs: secret-scan
     runs-on: ubuntu-latest
     env:
       IMAGE: ghcr.io/${{ github.repository }}
